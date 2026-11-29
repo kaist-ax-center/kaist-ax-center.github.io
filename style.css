@@ -194,7 +194,7 @@ details[open]>summary .plus::after{display:none}
 }
 .network-item summary>div{flex:1}
 .network-item .small-label{display:block;line-height:1.35}
-@media(min-width:651px){.network-item .small-label{display:flex;align-items:flex-end;min-height:2.7em}}
+@media(min-width:651px){.network-item .small-label{display:flex;align-items:flex-end;min-height:2.7em}.network-item summary>div{align-self:flex-start;margin-top:10px}}
 .network-thumb{width:49px;height:49px;object-fit:cover;object-position:center;border-radius:6px;background:#e9f2ff;flex:none}
 
 .institution-logo{width:clamp(64px,7.3vw,104px);height:54px;object-fit:contain;padding:3px;background:#fff}
