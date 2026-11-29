@@ -79,7 +79,7 @@ function proof() {
     </section>
     <section class="tinted" id="certificate"><div class="wrap section">
       ${title('CERTIFICATE','이수 기준 및 수료증','AX 딥테크 창업가 수료증')}
-      <div class="criteria"><div><strong>3개 이상</strong><span>4개 교과목 중 이수</span></div><div><strong>9학점 이상</strong><span>총 이수 학점</span></div><div><strong>전환 평가</strong><span>평가 완료</span></div></div>
+      <div class="criteria"><div><strong>3개 이상</strong><span>4개 교과목 중 이수</span></div><div><strong>9학점 이상</strong><span>총 이수 학점</span></div><div><strong>전환 평가</strong><span>기술·시장·창업 준비도 판정</span></div></div>
       <p class="lead">세 요건을 충족한 학생에게 AX선도 창업가형 인재양성센터장이 부총장 직인이 날인된 「AX 딥테크 창업가 수료증」을 수여합니다.</p>
       <p>인공지능 기초, 벤처 창업 방법론, 애플리케이션 창업 스튜디오, 융합연구·창업 PBL 캡스톤으로 구성됩니다. 협력대학 학점교류 및 원격 참여는 참여 유형별 운영 기준에 따릅니다.</p>
       ${link(href('courses','catalog'),'수업 소개 보기','button outline')}
