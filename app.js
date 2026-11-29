@@ -194,7 +194,7 @@ if (mapDialog) {
     event.currentTarget.textContent = zoomed ? '화면에 맞추기' : '확대';
   });
 }
-for (const anchor of document.querySelectorAll('a[href^="https:"]')) {
+for (const anchor of document.querySelectorAll('a[href^="https:"], a[href$=".pdf"]')) {
   anchor.target = '_blank';
   anchor.rel = 'noopener';
 }
