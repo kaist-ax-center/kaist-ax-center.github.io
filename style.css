@@ -201,8 +201,6 @@ details[open]>summary .plus::after{display:none}
 .director-message figure{margin:0;max-width:400px}
 .director-message img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:7px}
 .director-message figcaption{font-weight:800;color:var(--ink);margin-top:8px}
-.home-back{display:block;width:max-content;color:#c2e2ff;font-size:14px;font-weight:800;text-decoration:none;margin-bottom:13px}
-.home-back:hover{color:#fff;text-decoration:underline}
 .map-open{padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:.2em}
 .map-dialog{width:min(96vw,1520px);max-width:96vw;max-height:92vh;padding:0;border:1px solid var(--line);border-radius:12px;color:var(--ink)}
 .map-dialog::backdrop{background:#050d20dd}

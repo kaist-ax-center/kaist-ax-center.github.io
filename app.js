@@ -6,7 +6,7 @@ const link = (to, label, style='') => `<a class="${style}" href="${to}">${label}
 const list = items => `<ul>${items.map(item=>`<li>${item}</li>`).join('')}</ul>`;
 const paragraphs = items => items.map(item=>`<p>${item}</p>`).join('');
 const title = (en,ko,description='') => `<div class="section-heading"><span class="eyebrow">${en}</span><h2>${ko}</h2>${description ? `<p>${description}</p>` : ''}</div>`;
-const subhead = (en,ko,description) => `<div class="subhero"><div class="wrap"><a class="home-back" href="./">← 홈으로</a><span class="eyebrow">${en}</span><h1>${ko}</h1><p>${description}</p></div></div>`;
+const subhead = (en,ko,description) => `<div class="subhero"><div class="wrap"><span class="eyebrow">${en}</span><h1>${ko}</h1><p>${description}</p></div></div>`;
 const jump = items => `<nav class="jump wrap" aria-label="페이지 바로가기">${items.map(([id,label])=>`<a href="#${id}">${label}</a>`).join('')}</nav>`;
 const nav = Object.entries(pages).map(([k,label])=>`<a href="${href(k)}"${page===k?' aria-current="page"':''}>${label}</a>`).join('');
 document.querySelector('#nav').innerHTML = nav;
