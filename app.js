@@ -96,7 +96,7 @@ function courseCard(c) {
     <h3>${c.title}</h3>
     ${c.subtitle?`<p class="subtitle">${c.subtitle}</p>`:''}
     ${c.english?`<p class="english" lang="en">${c.english}</p>`:''}
-    <div class="meta">${[c.term,'선택과목',c.professor,...c.tags].filter(Boolean).map(x=>`<span>${x}</span>`).join('')}</div>
+    <div class="meta">${[c.term,'선택과목',...c.tags].filter(Boolean).map(x=>`<span>${x}</span>`).join('')}</div>
     <p>${c.description}</p>
     <div class="course-end">
     ${c.id!=='studio'?link(c.resources[0][1],c.resources[0][0],'text-link'):''}
