@@ -31,8 +31,9 @@ function networkItem([id,name,meta,items,url]) {
   const extension = id === 'medical' ? 'png' : 'webp';
   return `<details class="network-item"><summary><img class="network-thumb${thumbnailClass}" src="assets/${id}.${extension}" alt="" loading="lazy"><div><span class="small-label">${meta}</span><h3>${name}</h3></div><span class="plus" aria-hidden="true"></span></summary><div>${list(items)}${url?link(url,'기관 홈페이지','text-link'):''}</div></details>`;
 }
+const heroSlides = ['campus','evening','geese'];
 function home() {
-  return `<section class="hero"><div class="campus"></div><div class="hero-overlay"></div>
+  return `<section class="hero"><div class="hero-slides" aria-hidden="true">${heroSlides.map((name,i)=>`<div class="hero-slide hero-${name}${i===0?' is-active':''}"></div>`).join('')}</div><div class="hero-overlay"></div>
     <div class="wrap hero-content"><div class="hero-text">
       <span class="eyebrow hero-kicker">KAIST AX DEEP TECH BRIDGE CENTER</span>
       <h1>연구에서,<br><span>딥테크 창업으로</span></h1>
@@ -136,6 +137,15 @@ function faq() {
     </section>`;
 }
 document.querySelector('#main').innerHTML = ({home,proof,courses,faq})[page]();
+const slides = [...document.querySelectorAll('.hero-slide')];
+if (slides.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let current = 0;
+  setInterval(() => {
+    slides[current].classList.remove('is-active');
+    current = (current + 1) % slides.length;
+    slides[current].classList.add('is-active');
+  }, 3000);
+}
 const stageButtons = [...document.querySelectorAll('[role="tab"]')];
 stageButtons.forEach((button,i)=>{
   function select(index) {

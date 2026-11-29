@@ -33,8 +33,13 @@ li+li{margin-top:.45em}
 .contact-link:hover{color:#b7e1ff}
 .mobile{display:none}
 .hero{isolation:isolate;position:relative;min-height:600px;min-height:clamp(540px,70svh,690px);background:var(--navy);color:white;display:grid;align-items:center;overflow:hidden}
-.campus,.hero-overlay{position:absolute;inset:0;pointer-events:none}
-.campus{z-index:-2;background:url('assets/campus.webp') center 53%/cover no-repeat}
+.hero-slides,.hero-overlay{position:absolute;inset:0;pointer-events:none}
+.hero-slides{z-index:-2}
+.hero-slide{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1s ease}
+.hero-slide.is-active{opacity:1}
+.hero-campus{background-image:url('assets/hero-campus.webp');background-position:center 53%}
+.hero-evening{background-image:url('assets/hero-evening.webp');background-position:center 60%}
+.hero-geese{background-image:url('assets/hero-geese.webp');background-position:center 30%}
 .hero-overlay{z-index:-1;background:linear-gradient(90deg,#060e22df 0%,#060e228c 37%,#060e2222 78%),linear-gradient(0deg,#060e22a0,transparent 44%)}
 .hero-content{padding:62px 0 120px}
 .hero-text{max-width:760px}
@@ -172,7 +177,9 @@ details[open]>summary .plus::after{display:none}
   .hero{min-height:555px}
   .hero-content{padding:62px 0 103px}
   .hero h1{font-size:clamp(46px,11.5vw,68px)}
-  .campus{background-position:49% center}
+  .hero-campus{background-image:url('assets/hero-campus-m.webp');background-position:49% center}
+  .hero-evening{background-image:url('assets/hero-evening-m.webp');background-position:62% center}
+  .hero-geese{background-image:url('assets/hero-geese-m.webp');background-position:42% center}
   .hero-overlay{background:linear-gradient(90deg,#070f22bf,transparent),linear-gradient(0deg,#050d20de,transparent 28%)}
   .entry-grid,.split,.course-grid,.footer-inner{grid-template-columns:1fr}
   .entry-grid a{border-inline:0!important;border-bottom:1px solid #304460;padding:11px 30px 12px 0}
