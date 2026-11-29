@@ -117,7 +117,7 @@ details[open]>summary .plus::after{display:none}
 .stage-panel p{color:var(--secondary)}
 .stage-end,.context-note{margin-top:20px}
 .text-link{color:var(--blue);font-size:14px;font-weight:800}
-.criteria{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:25px}
+.criteria{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:25px}
 .criteria>div{display:grid;gap:4px;border-top:3px solid var(--blue);background:white;border-radius:0 0 8px 8px;padding:18px}
 .criteria strong{font-size:clamp(20px,3vw,34px);line-height:1.24;color:var(--blue)}
 .criteria span{font-size:14px;color:var(--secondary);word-break:keep-all}

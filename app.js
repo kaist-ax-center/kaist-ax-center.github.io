@@ -80,14 +80,14 @@ function proof() {
     </section>
     <section class="tinted" id="certificate"><div class="wrap section">
       ${title('CERTIFICATE','이수 기준 및 수료증','AX 딥테크 창업가 수료증')}
-      <div class="criteria"><div><strong>3개 이상</strong><span>4개 교과목 중 이수</span></div><div><strong>9학점 이상</strong><span>총 이수 학점</span></div><div><strong>전환 평가</strong><span>기술·시장·창업 준비도 판정</span></div></div>
-      <p class="lead">세 요건을 충족한 학생에게 AX선도 창업가형 인재양성센터장이 부총장 직인이 날인된 「AX 딥테크 창업가 수료증」을 수여합니다.</p>
+      <div class="criteria"><div><strong>3개 이상</strong><span>4개 교과목 중 이수</span></div><div><strong>전환 평가</strong><span>기술·시장·창업 준비도 판정</span></div></div>
+      <p class="lead">두 요건을 충족한 학생에게 AX선도 창업가형 인재양성센터장이 부총장 직인이 날인된 「AX 딥테크 창업가 수료증」을 수여합니다.</p>
       <p>인공지능 기초, 벤처 창업 방법론, 애플리케이션 창업 스튜디오, 융합연구·창업 PBL 캡스톤으로 구성됩니다. 협력대학 학점교류 및 원격 참여는 참여 유형별 운영 기준에 따릅니다.</p>
       ${link(href('courses','catalog'),'수업 소개 보기','button outline')}
     </div></section>
     <section class="wrap section split" id="demo">${title('DEMO DAY & SUPPORT','Demo Day 및 후속 지원')}
       <div class="copy"><p>PROOF Demo Day에서 연구성과와 시장 검증 결과를 발표하고 창업·투자 전문가의 피드백을 받습니다. 전환 평가에서는 기술 검증 결과, 고객과 수요기업의 반응, 팀·지식재산권·자금계획 등 창업 준비도를 검토해 창업 추진, 기술이전 또는 후속 연구와 재검증의 방향을 정합니다.</p>
-      <p>수료자는 센터 후속 지원 프로그램 선발 시 우선 고려됩니다. 프로젝트의 진행 단계에 따라 <a href="${links.hub}">KAIST 화성 사이언스 허브 창업보육센터</a> 연계, 기술·사업화 멘토링, 지식재산권·기술이전 자문, MVP·PoC 고도화, 투자기관 연계 등을 지원합니다.</p></div>
+      <p>수료자는 센터 후속 지원 프로그램 선발 시 우선 고려됩니다. 프로젝트의 진행 단계에 따라 <a href="${links.hub}">KAIST 화성 사이언스 허브</a> 연계, 기술·사업화 멘토링, 지식재산권·기술이전 자문, MVP·PoC 고도화, 투자기관 연계 등을 지원합니다.</p></div>
     </section>`;
 }
 function courseCard(c) {
