@@ -133,7 +133,7 @@ function faq() {
       ${filters(['전체','수강·참여','트랙·수료','실증·지원'])}
       <p id="faq-count" class="small-label" aria-live="polite"></p>
       <div class="faq-list">${faqData.map(([tag,q,a])=>`<details class="faq-item" data-tags="${tag}"><summary><h2>${q}</h2><span class="plus" aria-hidden="true"></span></summary><p>${a}</p></details>`).join('')}</div>
-      <div class="faq-contact"><div><h2>센터 문의</h2><p>교과목 운영, 참여 자격, 학점 인정 및 수료</p></div>${link(links.email,'이메일 보내기','button outline')}</div>
+      <div class="faq-contact"><div><h2>센터 문의</h2><p>교과목 운영, 참여 자격, 학점 인정 및 수료</p><p class="faq-contact-person">실무자 홍지우 · <a href="${links.email}">${links.email.replace('mailto:','')}</a></p></div>${link(links.email,'이메일 보내기','button outline')}</div>
     </section>`;
 }
 document.querySelector('#main').innerHTML = ({home,proof,courses,faq})[page]();

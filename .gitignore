@@ -1,2 +1,4 @@
 # 4K 원본 사진은 웹용 WebP(hero-*.webp)로 변환해 사용하며 저장소에는 올리지 않는다
 assets/*_4k.png
+# 원본 흰 로고(여백 포함). 사이트는 여백을 잘라낸 kaist_logo_white.png를 쓴다
+assets/kaist_logo_trans(white).png
