@@ -76,6 +76,8 @@ li+li{margin-top:.45em}
 .block-heading{margin:31px 0 15px}
 .network-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
 .network-item{background:white;border:1px solid var(--line);border-radius:8px;padding:0 16px}
+.network-item[open]{align-self:stretch}
+.network-grid:not(:has(.network-item:not([open]))){grid-auto-rows:1fr}
 .network-item summary{min-height:103px}
 .network-item h3{font-size:18px;margin-top:6px}
 .network-item ul{font-size:14px;color:var(--secondary)}
