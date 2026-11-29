@@ -2,3 +2,7 @@
 assets/*_4k.png
 # 원본 흰 로고(여백 포함). 사이트는 여백을 잘라낸 kaist_logo_white.png를 쓴다
 assets/kaist_logo_trans(white).png
+# 새 구성도·수업 사진 원본. 사이트는 WebP 사본(structure-proof.webp, prof1/2.webp)을 쓴다
+assets/KAIST_PROOF_Center_Web.png
+assets/prof1.png
+assets/prof2.png

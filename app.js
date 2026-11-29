@@ -61,10 +61,10 @@ function home() {
   </section>
   <section class="tinted" id="network"><div class="wrap section">
     ${title('RESEARCH & PARTNERS','참여기관과 연구실')}
-    <figure class="network-map"><img loading="lazy" src="assets/structure.png" alt="AX선도 창업가형 인재양성센터 구성도"><figcaption><button type="button" class="text-link map-open">구성도 크게 보기 <span aria-hidden="true">↗</span></button></figcaption></figure>
+    <figure class="network-map"><img loading="lazy" src="assets/structure-proof.webp" alt="AX선도 창업가형 인재양성센터 구성도"><figcaption><button type="button" class="text-link map-open">구성도 크게 보기 <span aria-hidden="true">↗</span></button></figcaption></figure>
     <dialog class="map-dialog" aria-labelledby="map-title">
       <div class="map-toolbar"><h3 id="map-title">센터 전체 구성도</h3><button type="button" class="map-zoom" aria-pressed="false">확대</button><form method="dialog"><button type="submit">닫기</button></form></div>
-      <div class="map-viewport" tabindex="0"><img loading="lazy" src="assets/structure.png" alt="AX선도 창업가형 인재양성센터 구성도 확대 보기"></div>
+      <div class="map-viewport" tabindex="0"><img loading="lazy" src="assets/structure-proof.webp" alt="AX선도 창업가형 인재양성센터 구성도 확대 보기"></div>
     </dialog>
     <h3 class="block-heading">참여기관</h3><div class="network-grid">${partners.map(networkItem).join('')}</div>
     <h3 class="block-heading">참여연구실</h3><div class="network-grid">${labs.map(networkItem).join('')}</div>
@@ -104,7 +104,7 @@ function courseCard(c) {
       ${c.note?`<p class="course-note">${c.note}</p>`:''}
       ${c.sections.map(([heading,body])=>`<h4>${heading}</h4><p>${body}</p>`).join('')}
       ${c.id==='studio'?`<h4>기존 프로그램 참고자료</h4><div class="resource-grid">${c.resources.map(([l,u])=>link(u,l,'text-link')).join('')}</div>`:''}
-      ${(c.media||[]).map(([src,alt])=>`<img loading="lazy" class="course-media" src="${src}" alt="${alt}">`).join('')}
+      ${(media=>(c.media||[]).length>1?`<div class="course-media-pair">${media}</div>`:media)((c.media||[]).map(([src,alt])=>`<img loading="lazy" class="course-media" src="${src}" alt="${alt}">`).join(''))}
     </div></details></div>
   </article>`;
 }

@@ -145,6 +145,8 @@ details[open]>summary .plus::after{display:none}
 .course-detail h4{margin-top:12px;color:var(--ink)}
 .resource-grid{display:grid;gap:5px}
 .course-media{display:block;width:100%;height:auto;background:var(--soft);margin-top:14px}
+.course-media-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.course-media-pair .course-media{margin-top:0;aspect-ratio:16/9;object-fit:cover}
 .faq-section{max-width:970px}
 .faq-section label{display:block;font-weight:800;margin-bottom:5px}
 .faq-section input{width:100%;padding:12px 14px;border:1px solid #a6b9d1;border-radius:7px;color:var(--ink)}
