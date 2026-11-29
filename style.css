@@ -37,6 +37,7 @@ li+li{margin-top:.45em}
 .hero-slides{z-index:-2}
 .hero-slide{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1s ease}
 .hero-slide.is-active{opacity:1}
+@media(prefers-reduced-motion:reduce){.hero-slide{transition:none}}
 .hero-campus{background-image:url('assets/hero-campus.webp');background-position:center 53%}
 .hero-evening{background-image:url('assets/hero-evening.webp');background-position:center 60%}
 .hero-geese{background-image:url('assets/hero-geese.webp');background-position:center 30%}

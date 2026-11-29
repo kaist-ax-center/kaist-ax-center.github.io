@@ -138,7 +138,7 @@ function faq() {
 }
 document.querySelector('#main').innerHTML = ({home,proof,courses,faq})[page]();
 const slides = [...document.querySelectorAll('.hero-slide')];
-if (slides.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (slides.length > 1) {
   let current = 0;
   setInterval(() => {
     slides[current].classList.remove('is-active');
