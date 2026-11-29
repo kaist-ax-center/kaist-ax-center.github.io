@@ -129,8 +129,9 @@ details[open]>summary .plus::after{display:none}
 .filters button{background:white;color:var(--blue);border:1px solid #bccce0;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:800;line-height:1.5}
 .filters button:hover{background:#d7eaff}
 .filters button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
-.course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:start}
-.course-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(18px,2.5vw,28px);color:var(--secondary)}
+.course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:stretch}
+.course-grid:has(.course-detail[open]) .course-card:not(:has(.course-detail[open])){align-self:start}
+.course-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(18px,2.5vw,28px);color:var(--secondary);display:flex;flex-direction:column}
 .course-card:target{outline:2px solid #5297df;outline-offset:3px}
 .course-card h3{color:var(--ink)}
 .course-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
@@ -139,7 +140,7 @@ details[open]>summary .plus::after{display:none}
 .english{color:var(--secondary);font-size:12px;margin:6px 0}
 .meta{display:flex;flex-wrap:wrap;gap:4px 6px;margin:13px 0}
 .meta span{padding:2px 7px;border-radius:3px;background:#edf2f9;font-size:12px;color:#41556f;font-weight:700}
-.course-end{margin-top:10px}
+.course-end{margin-top:auto}
 .course-detail{margin-top:12px}
 .course-detail p{margin-top:5px}
 .course-detail h4{margin-top:12px;color:var(--ink)}
