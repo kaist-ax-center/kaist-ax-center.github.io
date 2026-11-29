@@ -21,6 +21,12 @@
 | `style.css` | 색상·레이아웃·모바일 화면 |
 | `assets/` | 캠퍼스 사진·구성도·로고·인물 사진, 강의계획서·포스터 PDF |
 
+## 수정하고 반영하기
+
+1. 위 표의 파일을 고치고 `main` 브랜치에 커밋해 push합니다. 1~2분 안에 사이트에 반영됩니다.
+2. 사진은 웹용 WebP로 줄여서 `assets/`에 넣습니다. 큰 원본(PNG 등)은 저장소에 올리지 않습니다(`.gitignore`).
+3. 반영 후 실제 주소에서 홈, `?page=proof#certificate`, `?page=courses#catalog`, FAQ, 모바일 메뉴가 정상인지 확인합니다.
+
 GitHub Pages는 파일을 10분간 캐시합니다. `style.css`, `app.js`, `data.js`를 고치면 `index.html`에서 해당 파일 주소의 `?v=` 값을 바꿔야 방문자 브라우저가 새 파일을 받습니다.
 
 강의계획서와 포스터 PDF는 `assets/`에 있으며 `data.js`의 `resources`에서 연결합니다. 공개 저장소이므로 PDF를 포함한 이 저장소의 모든 파일은 누구나 볼 수 있습니다.
