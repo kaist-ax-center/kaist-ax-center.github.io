@@ -1,0 +1,24 @@
+# KAIST AX Deep Tech Bridge Center
+
+홈, PROOF 트랙·수료증, 수업 소개, FAQ를 담은 정적 웹사이트입니다.
+
+- 사이트 주소: https://kaist-ax-center.github.io/
+- 저장소: `kaist-ax-center/kaist-ax-center.github.io` (GitHub Free 조직, Public)
+
+## GitHub Pages 배포
+
+1. 이 저장소의 최상위에 `index.html`, `app.js`, `data.js`, `style.css`, `assets/`, `.nojekyll`이 있어야 합니다. `.nojekyll`은 GitHub Pages가 정적 파일을 그대로 제공하도록 합니다.
+2. 저장소 **Settings → Pages → Build and deployment → Deploy from a branch**를 선택합니다.
+3. **main → / (root) → Save**를 선택합니다.
+4. 배포가 끝나면 https://kaist-ax-center.github.io/ 에서 확인합니다. 빌드 과정은 없으며, `main`에 커밋하면 자동으로 다시 게시됩니다.
+
+## 수정할 파일
+
+| 파일 | 내용 |
+|---|---|
+| `data.js` | 과목·FAQ·참여기관 정보와 자료 링크 |
+| `app.js` | 페이지 구성과 상호작용 |
+| `style.css` | 색상·레이아웃·모바일 화면 |
+| `assets/` | 캠퍼스 사진·구성도·로고·인물 사진 |
+
+강의계획서는 기존 Google Drive 링크로 연결됩니다. 각 파일의 열람 권한은 Google Drive에서 관리합니다. 공개 저장소이므로 이 저장소의 모든 파일은 누구나 볼 수 있습니다.
