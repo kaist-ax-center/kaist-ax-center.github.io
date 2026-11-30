@@ -1,6 +1,6 @@
 # KAIST AX Deep Tech Bridge Center
 
-홈, PROOF 트랙·수료증, 수업 소개, FAQ를 담은 정적 웹사이트입니다.
+홈, 센터 소개(4개 센터 공통 AX Deep Tech Bridge 소개), PROOF 트랙·수료증, 수업 소개, FAQ를 담은 정적 웹사이트입니다.
 
 - 사이트 주소: https://kaist-ax-center.github.io/
 - 저장소: `kaist-ax-center/kaist-ax-center.github.io` (GitHub Free 조직, Public)

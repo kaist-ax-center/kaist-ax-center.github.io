@@ -59,3 +59,41 @@ const labs = [
  ['bee','정창규 교수','전북대학교 신소재공학부 · BEE Lab',['압전·마찰전기 소재와 촉각센서 원천기술 개발','압전 소재와 고내구성 하이드로젤을 결합한 유연 촉각·역감 센서 개발','AI 학습을 위한 N×N 다채널 역감 신호 데이터셋 구축 및 공유','웨어러블 기기와 로봇 관절 적용 실증, 특허 출원 및 기술사업화 추진']],
  ['medical','류지원 교수','분당서울대학교병원 · 의료인공지능센터',['신장질환 및 만성질환 분야의 임상 AI·디지털 헬스케어 전문 자문','의료 현안을 해결하기 위한 AI·ICT 융합 프로젝트 발굴 및 수행','투석 결정 지원 모델과 LLM 기반 임상시험 지원 시제품 개발','멀티모달 의료데이터와 임상 환경을 활용한 실전형 연구·교육 지원']]
 ];
+
+// 센터 소개: 4개 센터 공통 AX Deep Tech Bridge 소개 (axstartup.chosun.ac.kr/about/bridge-course 내용을 재구성)
+const bridge = {
+  tracks: [
+    {key:'postech', step:'발견·점화', stepEn:'Discover & Ignite', org:'POSTECH', orgName:'포항공과대학교', track:'NOVA', tagline:'Science Over Idea', region:'동북권'},
+    {key:'kaist', step:'실증·증명', stepEn:'Experiment & Prove', org:'KAIST', orgName:'한국과학기술원', track:'PROOF', tagline:'Market-Proven Deep Tech Track', region:'충청권', ours:true},
+    {key:'unist', step:'연결·확장', stepEn:'Connect & Scale', org:'UNIST', orgName:'울산과학기술원', track:'NEXUS', tagline:'Evidence Over Assumption', region:'동남권'},
+    {key:'chosun', step:'정착·사업화', stepEn:'Deploy & Anchor', org:'조선대학교', orgName:'CHOSUN UNIVERSITY', track:'ANCHOR', tagline:'Field Over Theory', region:'호남권'}
+  ],
+  centerOrder: ['kaist','postech','unist','chosun'],
+  hub: {name:'HUB', role:'AI Hub 주관기관', items:['사업 기획·총괄','공동 자원·네트워크 연계','교육·성과관리 지원']},
+  spokes: ['SPOKE 1','SPOKE 2','SPOKE 3','SPOKE 4'],
+  tiers: [
+    {no:'01', title:'HUB-SPOKE<br>운영구조', desc:'대학의 연구역량을 중심으로 한 개방형 협력 네트워크', pill:'대학원 석·박사 학생 중심 연구프로젝트 수행', checks:['다양한 연구분야의 참여','대학 간·연구실 간 협력','개방형 연구 네트워크','AI·디지털 기반 융합 연구']},
+    {no:'02', title:'LINCHPIN<br>핵심축', desc:'연구와 창업을 연결하는 전환 엔진', pill:'연구프로젝트 수행 과정에서 창업 전환 활동을 구조적으로 지원', checks:['연구 특성을 반영한 단계별 창업 전환 지원','전문 멘토·파트너 연계','기술–시장–투자로 이어지는 통합 지원 체계']},
+    {no:'03', title:'성과 및 목표', desc:'연구성과의 실질적 창업 전환과 지속가능한 생태계 구축'}
+  ],
+  linchpin: [
+    ['특화 창업교육','연구자 맞춤형 창업 역량 강화'],
+    ['BM 기획','연구성과 기반 비즈니스 모델 수립'],
+    ['PoC 수행','기술검증 및 시제품 개발 지원'],
+    ['시장검증','시장수요 분석 및 고객 검증'],
+    ['VC-Demo Day 연계','투자자 연계 및 IR 기회 제공']
+  ],
+  outcomes: [
+    ['창업가형 석·박사 인재 육성',['연구와 창업을 겸비한 융합 인재 양성','미래 혁신을 이끄는 AI·디지털 창업 리더']],
+    ['딥테크 창업 전환',['연구성과의 사업화 및 창업 기업 설립','AI·디지털 기반 딥테크 스타트업 창출']],
+    ['투자·사업화 연계',['VC 투자 연계 및 후속 투자 유치','지속적인 사업화 및 스케일업 지원']]
+  ],
+  goal: '연구성과의 창업 전환 및 지속가능한 AX Deep Tech Bridge 생태계 구축',
+  cycle: [
+    {when:'1분기 (1~3월)', name:'발굴·탐색', en:'Discover', items:['연구성과 분석','시장·기술 기회 발굴','트랙 선택 및 팀빌딩']},
+    {when:'2분기 (4~6월)', name:'설계·구축', en:'Design', items:['BM·사업모델 설계','PoC/MVP 계획','수요기업·멘토링']},
+    {when:'3분기 (7~9월)', name:'실험·검증', en:'Experiment', items:['시제품·PoC 개발','고객·현장 실증(L1~L5)','반복 개선 및 Pivot']},
+    {when:'4분기 (10~12월)', name:'성과·전환', en:'Showcase', items:['AX Demo Day(IR)','투자자·기업 연계','창업 준비 및 후속지원']}
+  ],
+  after: ['예비창업팀 / 법인설립','투자유치 / AC 연계','기술이전 / 공동연구','후속 R&D / 글로벌 진출']
+};
