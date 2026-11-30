@@ -7,7 +7,7 @@ const list = items => `<ul>${items.map(item=>`<li>${item}</li>`).join('')}</ul>`
 const paragraphs = items => items.map(item=>`<p>${item}</p>`).join('');
 const title = (en,ko,description='') => `<div class="section-heading"><span class="eyebrow">${en}</span><h2>${ko}</h2>${description ? `<p>${description}</p>` : ''}</div>`;
 const subhead = (en,ko,description) => `<div class="subhero"><div class="wrap"><span class="eyebrow">${en}</span><h1>${ko}</h1><p>${description}</p></div></div>`;
-const jump = items => `<nav class="jump wrap" aria-label="페이지 바로가기">${items.map(([id,label])=>`<a href="#${id}">${label}</a>`).join('')}</nav>`;
+const jump = items => `<div class="jump-bar"><nav class="jump wrap" aria-label="페이지 바로가기">${items.map(([id,label])=>`<a href="#${id}">${label}</a>`).join('')}</nav></div>`;
 const nav = Object.entries(pages).map(([k,label])=>`<a href="${href(k)}"${page===k?' aria-current="page"':''}>${label}</a>`).join('');
 document.querySelector('#nav').innerHTML = nav;
 document.querySelector('#mobile-nav').innerHTML = nav;
@@ -247,6 +247,7 @@ stageButtons.forEach((button,i)=>{
 const filterButtons = [...document.querySelectorAll('[data-filter]')];
 const search = document.querySelector('#faq-search');
 let active = '전체';
+const escapeHtml = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function updateFilter() {
   const query = (search?.value ?? '').toLowerCase().trim();
   const items = [...document.querySelectorAll('[data-tags]')];
@@ -255,6 +256,13 @@ function updateFilter() {
     const matches = active==='전체' || item.dataset.tags.split('|').includes(active);
     item.hidden = !(matches && item.textContent.toLowerCase().includes(query));
     if (!item.hidden) count++;
+    const heading = item.querySelector('summary h2');
+    if (heading) {
+      heading.dataset.text ??= heading.textContent;
+      const text = heading.dataset.text, at = query ? text.toLowerCase().indexOf(query) : -1;
+      if (at < 0) heading.textContent = text;
+      else heading.innerHTML = escapeHtml(text.slice(0,at)) + '<mark>' + escapeHtml(text.slice(at,at+query.length)) + '</mark>' + escapeHtml(text.slice(at+query.length));
+    }
   });
   const status = document.querySelector('#faq-count');
   if (status) status.textContent = count ? `질문 ${count}개` : '일치하는 질문이 없습니다.';
@@ -284,7 +292,8 @@ if (mapDialog) {
     event.currentTarget.textContent = zoomed ? '화면에 맞추기' : '확대';
   });
 }
-const revealTargets = document.querySelectorAll('.bc-track,.bc-tier,.bc-centers>li,.bc-steps>li,.bc-outcomes>li,.bc-quarters>li,.bc-after li');
+const revealSelector = '.section-heading,.entry-grid a,.network-map,.network-item,.criteria>div,.stage-selector,.course-card,.faq-contact,.bc-track,.bc-tier,.bc-centers>li,.bc-steps>li,.bc-outcomes>li,.bc-quarters>li,.bc-after li';
+const revealTargets = document.querySelectorAll(revealSelector);
 if (revealTargets.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.documentElement.classList.add('reveal-ready');
   const io = new IntersectionObserver(entries => entries.forEach(entry => {
@@ -296,6 +305,27 @@ if (revealTargets.length && 'IntersectionObserver' in window && !matchMedia('(pr
     el.style.setProperty('--i', [...el.parentElement.children].indexOf(el));
     io.observe(el);
   });
+}
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const header = document.querySelector('.site-header');
+const backTop = document.createElement('button');
+backTop.type = 'button'; backTop.className = 'back-top'; backTop.setAttribute('aria-label','맨 위로'); backTop.innerHTML = '<span aria-hidden="true">↑</span>';
+backTop.addEventListener('click', () => scrollTo({top:0, behavior: reduceMotion ? 'auto' : 'smooth'}));
+document.body.append(backTop);
+const onScroll = () => {
+  header.classList.toggle('is-scrolled', scrollY > 8);
+  backTop.classList.toggle('is-visible', scrollY > 700);
+};
+addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+const jumpLinks = [...document.querySelectorAll('.jump a[href^="#"]')];
+if (jumpLinks.length && 'IntersectionObserver' in window) {
+  const byId = new Map(jumpLinks.map(a => [a.getAttribute('href').slice(1), a]));
+  const spy = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    jumpLinks.forEach(a => a.classList.toggle('is-current', a === byId.get(entry.target.id)));
+  }), {rootMargin: '-35% 0px -60% 0px'});
+  byId.forEach((a, id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
 }
 for (const anchor of document.querySelectorAll('a[href^="https:"], a[href$=".pdf"]')) {
   anchor.target = '_blank';
