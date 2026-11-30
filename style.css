@@ -414,8 +414,6 @@ details[open]>summary .plus::after{transform:rotate(0deg)}
 .back-top{position:fixed;right:20px;bottom:20px;z-index:6;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:#0b1f45;color:#fff;font-size:18px;font-weight:800;box-shadow:0 8px 20px rgba(3,8,20,.25);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s ease,transform .25s ease,background .2s}
 .back-top.is-visible{opacity:1;transform:none;pointer-events:auto}
 .back-top:hover{background:var(--bright)}
-.hero-slide{transform:scale(1);transition:opacity 1s ease,transform 5s ease-out}
-.hero-slide.is-active{transform:scale(1.06)}
 .entry-grid i{transition:transform .25s ease}
 .entry-grid a:hover i{transform:translate(5px,-50%)}
 .course-card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
@@ -431,7 +429,6 @@ details[open]>summary .plus::after{transform:rotate(0deg)}
   :is(.faq-item,.course-detail,.network-item,.director-details)[open]::details-content{height:auto}
 }
 @media(prefers-reduced-motion:reduce){
-  .hero-slide,.hero-slide.is-active{transform:none}
   .course-card:hover{transform:none}
   .stage-panel:not([hidden]){animation:none}
   :is(.faq-item,.course-detail,.network-item,.director-details)::details-content{transition:none}
