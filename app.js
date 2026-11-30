@@ -71,9 +71,10 @@ function home() {
     <h3 class="block-heading">참여연구실</h3><div class="network-grid">${labs.map(networkItem).join('')}</div>
   </div></section>`;
 }
+const linkIcon = '<svg class="bc-link-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>';
 function center() {
   const byKey = Object.fromEntries(bridge.tracks.map(t=>[t.key,t]));
-  const ours = t => t.ours ? '<span class="bc-ours">우리 센터</span>' : '';
+  const ours = t => t.ours ? '<span class="bc-ours">본 센터</span>' : '';
   const trackCard = t => `<li class="bc-track school-${t.key}${t.ours?' is-ours':''}">
       <div class="bc-track-head"><b>${t.step}</b><small>${t.stepEn}</small></div>
       <div class="bc-track-body">${ours(t)}
@@ -96,7 +97,7 @@ function center() {
         <blockquote>4개 센터의 특화 창업교육이 Linchpin을 중심으로 연결되어 대학원생의 연구프로젝트가 창업으로 전환되는 전 주기를 매년 반복·고도화하는 <b>AX 창업 인재 양성 생태계</b></blockquote>
       </div>
       <ol class="bc-tracks">${bridge.tracks.map(trackCard).join('')}</ol>
-      <div class="bc-linchpin-bar"><b>LINCHPIN</b><span>연구와 창업을 연결하는 핵심 전환 축</span></div>
+      <div class="bc-linchpin-bar">${linkIcon}<b>LINCHPIN</b><span>연구와 창업을 연결하는 핵심 전환 축</span></div>
     </section>
     <section class="tinted" id="biz"><div class="wrap section">
       ${title('BUSINESS OVERVIEW','AI·디지털기반 창업인재양성 사업 안내')}
@@ -116,7 +117,7 @@ function center() {
         </div>
         <div class="bc-tier">${tierHead(t2)}
           <div class="bc-tier-body">
-            <div class="bc-linchpin-bar small"><b>LINCHPIN</b><span>연구를 창업으로 연결하는 핵심축</span></div>
+            <div class="bc-linchpin-bar small">${linkIcon}<b>LINCHPIN</b><span>연구를 창업으로 연결하는 핵심축</span></div>
             <ol class="bc-steps">${bridge.linchpin.map(([name,desc],i)=>`<li><span>${i+1}</span><b>${name}</b><p>${desc}</p></li>`).join('')}</ol>
             <p class="bc-pill">${t2.pill}</p>
           </div>
@@ -142,7 +143,7 @@ function center() {
       </div>
       <div class="bc-cycle">
         <div class="bc-cycle-head"><p><b>1년 주기 반복 순환</b><span>Venture Cycle</span></p><p class="bc-entry"><b>대학원생</b> (연구프로젝트) <span>진입 →</span></p></div>
-        <ol class="bc-quarters">${bridge.cycle.map((q,i)=>`${i===2?'<li class="bc-core"><b>LINCHPIN</b><span>연구와 창업을 연결하는 핵심 전환 축</span></li>':''}<li class="bc-quarter"><small>${q.when}</small><b>${q.name}</b><em>(${q.en})</em>${list(q.items)}</li>`).join('')}</ol>
+        <ol class="bc-quarters">${bridge.cycle.map((q,i)=>`${i===2?`<li class="bc-core">${linkIcon}<b>LINCHPIN</b><span>연구와 창업을 연결하는 핵심 전환 축</span></li>`:''}<li class="bc-quarter"><b>${q.name}</b><em>(${q.en})</em>${list(q.items)}</li>`).join('')}</ol>
         <p class="bc-feedback"><b>↻ 피드백·고도화</b><span>(다음 연도 연구/교육에 반영)</span></p>
         <div class="bc-after"><p>수료 후 창업 전환 성과</p><ul>${bridge.after.map(a=>`<li>${a}</li>`).join('')}</ul></div>
       </div>
@@ -281,6 +282,19 @@ if (mapDialog) {
     const zoomed = mapDialog.classList.toggle('zoomed');
     event.currentTarget.setAttribute('aria-pressed', String(zoomed));
     event.currentTarget.textContent = zoomed ? '화면에 맞추기' : '확대';
+  });
+}
+const revealTargets = document.querySelectorAll('.bc-track,.bc-tier,.bc-centers>li,.bc-steps>li,.bc-outcomes>li,.bc-quarters>li,.bc-after li');
+if (revealTargets.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('reveal-ready');
+  const io = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('is-visible');
+    io.unobserve(entry.target);
+  }), {threshold: 0.15, rootMargin: '0px 0px -40px 0px'});
+  revealTargets.forEach(el => {
+    el.style.setProperty('--i', [...el.parentElement.children].indexOf(el));
+    io.observe(el);
   });
 }
 for (const anchor of document.querySelectorAll('a[href^="https:"], a[href$=".pdf"]')) {

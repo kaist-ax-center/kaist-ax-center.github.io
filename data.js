@@ -90,10 +90,10 @@ const bridge = {
   ],
   goal: '연구성과의 창업 전환 및 지속가능한 AX Deep Tech Bridge 생태계 구축',
   cycle: [
-    {when:'1분기 (1~3월)', name:'발굴·탐색', en:'Discover', items:['연구성과 분석','시장·기술 기회 발굴','트랙 선택 및 팀빌딩']},
-    {when:'2분기 (4~6월)', name:'설계·구축', en:'Design', items:['BM·사업모델 설계','PoC/MVP 계획','수요기업·멘토링']},
-    {when:'3분기 (7~9월)', name:'실험·검증', en:'Experiment', items:['시제품·PoC 개발','고객·현장 실증(L1~L5)','반복 개선 및 Pivot']},
-    {when:'4분기 (10~12월)', name:'성과·전환', en:'Showcase', items:['AX Demo Day(IR)','투자자·기업 연계','창업 준비 및 후속지원']}
+    {name:'발굴·탐색', en:'Discover', items:['연구성과 분석','시장·기술 기회 발굴','트랙 선택 및 팀빌딩']},
+    {name:'설계·구축', en:'Design', items:['BM·사업모델 설계','PoC/MVP 계획','수요기업·멘토링']},
+    {name:'실험·검증', en:'Experiment', items:['시제품·PoC 개발','고객·현장 실증(L1~L5)','반복 개선 및 Pivot']},
+    {name:'성과·전환', en:'Showcase', items:['AX Demo Day(IR)','투자자·기업 연계','창업 준비 및 후속지원']}
   ],
   after: ['예비창업팀 / 법인설립','투자유치 / AC 연계','기술이전 / 공동연구','후속 R&D / 글로벌 진출']
 };
