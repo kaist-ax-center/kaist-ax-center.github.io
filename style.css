@@ -75,6 +75,7 @@ li+li{margin-top:.45em}
 .split{display:grid;grid-template-columns:minmax(200px,.8fr) minmax(0,1.45fr);gap:28px 64px}
 @media(min-width:651px){#demo{grid-template-columns:max-content minmax(0,1fr)}#demo h2{white-space:nowrap}}
 .copy,.context-note{color:var(--secondary)}
+.nowrap{white-space:nowrap}
 .lead{font-size:clamp(17px,2vw,22px);font-weight:700;color:var(--ink);line-height:1.62}
 .tinted{background:var(--soft);border-block:1px solid #e4ebf4}
 .network-map{margin:0;padding:15px;background:white;border:1px solid var(--line);border-radius:10px}
