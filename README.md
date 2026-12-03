@@ -2,7 +2,8 @@
 
 홈, 센터 소개(4개 센터 공통 AX Deep Tech Bridge 소개), PROOF 트랙·수료증, 수업 소개, FAQ를 담은 정적 웹사이트입니다.
 
-- 사이트 주소: https://kaist-ax-center.github.io/
+- 사이트 주소: https://ax-center.kaist.ac.kr/ (GitHub 기본 주소 https://kaist-ax-center.github.io/ 는 이 주소로 자동 이동)
+- 도메인: KAIST 도메인네임관리서비스에 등록한 CNAME `ax-center.kaist.ac.kr` → `kaist-ax-center.github.io` (사용 기한 2년, 만료 전 연장 신청 필요). 저장소의 `CNAME` 파일을 지우거나 바꾸지 않습니다.
 - 저장소: `kaist-ax-center/kaist-ax-center.github.io` (GitHub Free 조직, Public)
 
 ## GitHub Pages 배포
@@ -10,7 +11,7 @@
 1. 이 저장소의 최상위에 `index.html`, `app.js`, `data.js`, `style.css`, `assets/`, `.nojekyll`이 있어야 합니다. `.nojekyll`은 GitHub Pages가 정적 파일을 그대로 제공하도록 합니다.
 2. 저장소 **Settings → Pages → Build and deployment → Deploy from a branch**를 선택합니다.
 3. **main → / (root) → Save**를 선택합니다.
-4. 배포가 끝나면 https://kaist-ax-center.github.io/ 에서 확인합니다. 빌드 과정은 없으며, `main`에 커밋하면 자동으로 다시 게시됩니다.
+4. 배포가 끝나면 https://ax-center.kaist.ac.kr/ 에서 확인합니다. 빌드 과정은 없으며, `main`에 커밋하면 자동으로 다시 게시됩니다.
 
 ## 수정할 파일
 
