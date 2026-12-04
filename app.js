@@ -109,9 +109,9 @@ function center() {
   const quarter = (q,i) => `<li class="bc-q q${i+1}"><div class="bc-qc">${bcIcon(bcIcons[q.icon])}<b>${q.name}</b><em>(${q.en})</em></div>${list(q.items)}</li>`;
   const core = `<li class="bc-core"><div>${linkIcon}<b>LINCHPIN</b><span>연구와 창업을 연결하는<br>핵심 전환 축</span></div></li>`;
   return subhead('AX DEEP TECH BRIDGE CENTER','센터 소개','POSTECH · KAIST · UNIST · 조선대학교 4개 센터가 함께 운영하는 AX Deep Tech Bridge Course') +
-    jump([['biz','사업 안내'],['centers','센터 운영'],['course','Bridge Course 소개']]) + `
+    jump([['biz','<i>1</i>AI·디지털기반 창업인재양성 사업 안내'],['centers','<i>2</i>AX Deep Tech Bridge Center 운영'],['course','<i>3</i>AX Deep Tech Bridge Course 소개']]) + `
     <section class="tinted" id="biz"><div class="wrap section">
-      ${title('BUSINESS OVERVIEW','AI·디지털기반 창업인재양성 사업 안내')}
+      ${title('OVERVIEW','AI·디지털기반 창업인재양성 사업 안내')}
       <div class="bc-map">
         <div class="bc-map-head"><div><h3>AI·디지털기반 창업인재양성 사업 개념도</h3><p>Hub–Spoke–Linchpin 구조를 통한 연구프로젝트 <b>기반</b> 창업 전환</p></div>
           <p class="bc-motto">연구에서 시작하는,<br><b>AI와 함께 여는<br>더 큰 혁신의 미래</b></p></div>
@@ -347,6 +347,14 @@ const onScroll = () => {
 };
 addEventListener('scroll', onScroll, {passive:true});
 onScroll();
+const jumpBar = document.querySelector('.jump-bar');
+const fitScrollPadding = () => {
+  if (!jumpBar) return;
+  const sticky = getComputedStyle(jumpBar).position === 'sticky';
+  document.documentElement.style.scrollPaddingTop = sticky ? (header.offsetHeight + jumpBar.offsetHeight) + 'px' : '';
+};
+fitScrollPadding();
+addEventListener('resize', fitScrollPadding);
 const jumpLinks = [...document.querySelectorAll('.jump a[href^="#"]')];
 if (jumpLinks.length && 'IntersectionObserver' in window) {
   const byId = new Map(jumpLinks.map(a => [a.getAttribute('href').slice(1), a]));
