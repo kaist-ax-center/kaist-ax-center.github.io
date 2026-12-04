@@ -72,33 +72,44 @@ function home() {
   </div></section>`;
 }
 const linkIcon = '<svg class="bc-link-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>';
+const bcIcon = body => `<svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${body}</svg>`;
+const bcIcons = {
+  nova:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+  proof:'<path d="M9 3h6M10 3v6.2L4.6 18.4A1.8 1.8 0 0 0 6.2 21h11.6a1.8 1.8 0 0 0 1.6-2.6L14 9.2V3"/><path d="M7.2 15h9.6"/>',
+  nexus:'<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2 6.2 15.8M13.2 7.2l4.6 8.6M7.5 18h9"/>',
+  anchor:'<circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V21M8 11h8M4 13a8 8 0 0 0 16 0"/>',
+  discover:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1V16h5v-.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3z"/>',
+  design:'<path d="M12 3 3 7.5l9 4.5 9-4.5L12 3z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/>',
+  experiment:'<path d="M9 3h6M10 3v6.2L4.6 18.4A1.8 1.8 0 0 0 6.2 21h11.6a1.8 1.8 0 0 0 1.6-2.6L14 9.2V3"/><path d="M7.2 15h9.6"/>',
+  showcase:'<path d="M4 20h16M7 16v-4M12 16V8M17 16V5"/>',
+  grad:'<path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11v5c0 1.4 2.7 3 6 3s6-1.6 6-3v-5M22 9v6"/>',
+  building:'<path d="M4 21V4h10v17M14 9h6v12M3 21h18M7 8h3M7 12h3M7 16h3M17 13h0M17 17h0"/>',
+  coins:'<ellipse cx="9" cy="7" rx="6" ry="2.8"/><path d="M3 7v4c0 1.5 2.7 2.8 6 2.8s6-1.3 6-2.8V7"/><path d="M9 14v3c0 1.5 2.7 2.8 6 2.8s6-1.3 6-2.8v-3c0-1.5-2.7-2.8-6-2.8"/>',
+  link:'<path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
+  institution:'<path d="M3 21h18M4 10h16M12 3 3 8h18L12 3zM6 10v8M10 10v8M14 10v8M18 10v8"/>'
+};
 function center() {
   const byKey = Object.fromEntries(bridge.tracks.map(t=>[t.key,t]));
   const ours = t => t.ours ? '<span class="bc-ours">본 센터</span>' : '';
-  const trackCard = t => `<li class="bc-track school-${t.key}${t.ours?' is-ours':''}">
-      <div class="bc-track-head"><b>${t.step}</b><small>${t.stepEn}</small></div>
-      <div class="bc-track-body">${ours(t)}
-        <p class="bc-track-name">${t.track}</p>
-        <p class="bc-track-org"><b>${t.org}</b><span>${t.orgName}</span></p>
-        <p class="bc-track-tag">${t.tagline}</p>
-        ${t.ours?`<a class="text-link" href="${href('proof')}">PROOF 트랙 보기 <span aria-hidden="true">→</span></a>`:''}
-      </div></li>`;
+  const trackCard = t => `<li class="bc-track school-${t.key}${t.ours?' is-ours':''}">${ours(t)}
+      <p class="bc-track-org"><b>${t.org}</b><span>${t.orgName}</span></p>
+      <p class="bc-track-name"><span class="bc-track-ic">${bcIcon(bcIcons[t.icon])}</span><b>${t.track}</b></p>
+      ${t.ours?`<a class="text-link" href="${href('proof')}">PROOF 트랙 보기 <span aria-hidden="true">→</span></a>`:''}
+    </li>`;
+  const campusCard = t => `<li class="bc-campus-card school-${t.key}${t.ours?' is-ours':''}"><div class="cp">
+      <img class="ph" src="assets/bridge/${t.key}-photo.webp" alt="" width="1131" height="516" loading="lazy">
+      <span class="rg">${t.region}</span>${ours(t)}
+      <div class="cp-logo${t.logoRow?' row':''}">${t.logos.map(([file,alt,cls])=>`<img class="${cls}" src="assets/bridge/${file}" alt="${alt}">`).join('')}${t.nameText?`<b>${t.nameText}</b>`:''}</div>
+    </div></li>`;
   const checks = items => `<ul class="bc-checks">${items.map(i=>`<li>${i}</li>`).join('')}</ul>`;
   const tierHead = t => `<div class="bc-tier-head"><span class="bc-tier-no">${t.no}</span><h4>${t.title}</h4><p>${t.desc}</p></div>`;
   const [t1,t2,t3] = bridge.tiers;
   const spoke = s => `<div class="bc-spoke"><b>${s}</b><small>참여 연구실</small></div>`;
+  const quarter = (q,i) => `<li class="bc-q q${i+1}"><div class="bc-qc">${bcIcon(bcIcons[q.icon])}<b>${q.name}</b><em>(${q.en})</em></div>${list(q.items)}</li>`;
+  const core = `<li class="bc-core"><div>${linkIcon}<b>LINCHPIN</b><span>연구와 창업을 연결하는<br>핵심 전환 축</span></div></li>`;
   return subhead('AX DEEP TECH BRIDGE CENTER','센터 소개','POSTECH · KAIST · UNIST · 조선대학교 4개 센터가 함께 운영하는 AX Deep Tech Bridge Course') +
-    jump([['structure','전체 구조'],['biz','사업 안내'],['centers','센터 운영'],['course','Bridge Course 소개']]) + `
-    <section class="wrap section" id="structure">
-      ${title('OVERVIEW','AX Deep Tech Bridge 전체 구조','AX Deep Tech Bridge Center가 운영하는 공통 교육 플랫폼과 4개 센터 특화 트랙의 구조')}
-      <div class="bc-platform"><b>AX Deep Tech Bridge Center</b><span>4개 센터를 묶는 운영 플랫폼</span></div>
-      <div class="bc-course-head">
-        <div><h3>AX Deep Tech Bridge Course</h3><p>연구에서 창업으로, 1년을 주기로 반복하는 창업가형 인재 양성 플랫폼</p></div>
-        <blockquote>4개 센터의 특화 창업교육이 Linchpin을 중심으로 연결되어 대학원생의 연구프로젝트가 창업으로 전환되는 전 주기를 매년 반복·고도화하는 <b>AX 창업 인재 양성 생태계</b></blockquote>
-      </div>
-      <ol class="bc-tracks">${bridge.tracks.map(trackCard).join('')}</ol>
-      <div class="bc-linchpin-bar">${linkIcon}<b>LINCHPIN</b><span>연구와 창업을 연결하는 핵심 전환 축</span></div>
-    </section>
+    jump([['biz','사업 안내'],['centers','센터 운영'],['course','Bridge Course 소개']]) + `
     <section class="tinted" id="biz"><div class="wrap section">
       ${title('BUSINESS OVERVIEW','AI·디지털기반 창업인재양성 사업 안내')}
       <div class="bc-map">
@@ -132,7 +143,11 @@ function center() {
     </div></section>
     <section class="wrap section" id="centers">
       ${title('CENTERS','AX Deep Tech Bridge Center 운영','권역별 4개 센터가 각자의 특화 트랙을 운영하며 하나의 Bridge Course로 연결됩니다.')}
-      <ul class="bc-centers">${bridge.centerOrder.map(k=>byKey[k]).map(t=>`<li class="school-${t.key}${t.ours?' is-ours':''}"><div class="bc-center-tags"><span class="bc-region">${t.region}</span>${ours(t)}</div><b>${t.org}</b><small>${t.orgName}</small><p>${t.track} · ${t.step}</p></li>`).join('')}</ul>
+      <div class="bc-net">
+        <div class="bc-net-center">${bcIcon(bcIcons.institution)}<b>AX Deep Tech Bridge Center</b></div>
+        <div class="bc-net-course"><b class="bc-brand">AX Deep Tech Bridge Course</b><span>연구에서 창업으로, 1년을 주기로 반복하는 창업가형 인재 양성 플랫폼</span></div>
+        <ul class="bc-campus">${bridge.centerOrder.map(k=>campusCard(byKey[k])).join('')}</ul>
+      </div>
     </section>
     <section class="tinted" id="course"><div class="wrap section">
       ${title('BRIDGE COURSE','AX Deep Tech Bridge Course 소개')}
@@ -141,12 +156,26 @@ function center() {
         <div class="bc-shift"><span>핵심 방향</span><p class="from">창업을 가르치는 교육</p><i aria-hidden="true">→</i><p class="to">연구를 시장에서 검증하며 창업가로 성장하는 과정</p></div>
         <p>교육 이후에도 추가 실증·공동연구·창업 준비를 연계하여 연구성과의 창업 전환과 창업가형 인재 성장을 지원합니다.</p>
       </div>
-      <div class="bc-cycle">
-        <div class="bc-cycle-head"><p><b>1년 주기 반복 순환</b><span>Venture Cycle</span></p><p class="bc-entry"><b>대학원생</b> (연구프로젝트) <span>진입 →</span></p></div>
-        <ol class="bc-quarters">${bridge.cycle.map((q,i)=>`${i===2?`<li class="bc-core">${linkIcon}<b>LINCHPIN</b><span>연구와 창업을 연결하는 핵심 전환 축</span></li>`:''}<li class="bc-quarter"><b>${q.name}</b><em>(${q.en})</em>${list(q.items)}</li>`).join('')}</ol>
-        <p class="bc-feedback"><b>↻ 피드백·고도화</b><span>(다음 연도 연구/교육에 반영)</span></p>
-        <div class="bc-after"><p>수료 후 창업 전환 성과</p><ul>${bridge.after.map(a=>`<li>${a}</li>`).join('')}</ul></div>
+      <div class="bc-struct">
+        <div class="bc-course-head">
+          <div><h3>AX Deep Tech Bridge Course</h3><p>연구에서 창업으로, 1년을 주기로 반복하는 창업가형 인재 양성 플랫폼</p></div>
+          <blockquote>4개 센터의 특화 창업교육이 Linchpin을 중심으로 연결되어 대학원생의 연구프로젝트가 창업으로 전환되는 전 주기를 매년 반복·고도화하는 <b>AX 창업 인재 양성 생태계</b></blockquote>
+        </div>
+        <ol class="bc-tracks">${bridge.tracks.map(trackCard).join('')}</ol>
+        <p class="bc-cap">AX Deep Tech Bridge Center가 운영하는 공통 교육 플랫폼과 4개 센터 특화 트랙의 구조</p>
+        <div class="bc-vc">
+          <p class="bc-vc-t"><b>1년 주기<br>반복 순환</b><span>Venture Cycle</span></p>
+          <div class="bc-grad">${bcIcon(bcIcons.grad)}<b>대학원생</b><small>(연구프로젝트)</small></div>
+          <p class="bc-in"><b>진입</b><i aria-hidden="true"></i></p>
+          <div class="bc-loop"><span class="bc-ring" aria-hidden="true"></span>
+            <ol class="bc-vc-row">${bridge.cycle.slice(0,2).map(quarter).join('')}${core}${bridge.cycle.slice(2).map((q,i)=>quarter(q,i+2)).join('')}</ol>
+            <p class="bc-fb"><b>피드백·고도화</b><span>(다음 연도 연구/교육에 반영)</span></p>
+          </div>
+          <i class="bc-oar" aria-hidden="true"></i>
+          <div class="bc-after"><p class="bc-after-h">수료 후 창업 전환 성과</p><ul>${bridge.after.map(([text,ic])=>`<li>${bcIcon(bcIcons[ic])}<span>${text}</span></li>`).join('')}</ul></div>
+        </div>
       </div>
+      <div class="bc-gov"><p><img class="l-msit" src="assets/bridge/logo-msit.png" alt="과학기술정보통신부"><img class="l-iitp" src="assets/bridge/logo-iitp.png" alt="정보통신기획평가원(IITP)"></p></div>
     </div></section>`;
 }
 function proof() {
@@ -292,7 +321,7 @@ if (mapDialog) {
     event.currentTarget.textContent = zoomed ? '화면에 맞추기' : '확대';
   });
 }
-const revealSelector = '.section-heading,.entry-grid a,.network-map,.network-item,.criteria>div,.stage-selector,.course-card,.faq-contact,.bc-track,.bc-tier,.bc-centers>li,.bc-steps>li,.bc-outcomes>li,.bc-quarters>li,.bc-after li';
+const revealSelector = '.section-heading,.entry-grid a,.network-map,.network-item,.criteria>div,.stage-selector,.course-card,.faq-contact,.bc-track,.bc-tier,.bc-net-center,.bc-net-course,.bc-campus>li,.bc-steps>li,.bc-outcomes>li,.bc-vc,.bc-gov';
 const revealTargets = document.querySelectorAll(revealSelector);
 if (revealTargets.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.documentElement.classList.add('reveal-ready');
