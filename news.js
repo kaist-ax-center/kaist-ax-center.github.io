@@ -5,6 +5,7 @@
 // title  제목
 // body   문단 목록 (<a href="...">, <b> 사용 가능)
 // images [파일 경로, 사진 설명, 가로, 세로] 목록. 없으면 []. 사진은 WebP로 줄여 assets/news/에 넣기
+// links  [링크 제목, https 주소] 목록. 본문 아래 '관련 링크'로 표시. 없으면 생략
 const newsData = [
   {
     id: '20260902-plaque-ceremony',
@@ -18,6 +19,23 @@ const newsData = [
     images: [
       ['assets/news/20260902-plaque-group.webp','현판수여식에 참석한 4개 센터 관계자 단체 사진',1600,831],
       ['assets/news/20260902-plaque-kaist.webp','KAIST 센터 현판 수여 기념 사진',1600,1280]
+    ],
+    links: [
+      ['[KAIST 전기및전자공학부] 과기정통부 「AX선도 창업가형 인재양성센터」 최종 선정 및 AX DeepTech Bridge Center 개소','https://ee.kaist.ac.kr/research-achieve/%ea%b3%bc%ea%b8%b0%ec%a0%95%ed%86%b5%eb%b6%80-%e3%80%8cax%ec%84%a0%eb%8f%84-%ec%b0%bd%ec%97%85%ea%b0%80%ed%98%95-%ec%9d%b8%ec%9e%ac%ec%96%91%ec%84%b1%ec%84%bc%ed%84%b0%e3%80%8d-%ec%b5%9c%ec%a2%85/']
+    ]
+  },
+  {
+    id: '20261119-synergylab-workshop',
+    date: '2026-11-19',
+    tag: '행사',
+    title: 'KAIST–POSTECH 시너지랩 워크샵 개최',
+    body: [
+      '2026년 11월 19일 SK텔레콤 인재개발원(경기 이천)에서 KAIST–POSTECH 시너지랩 워크샵이 열렸습니다. 최종현학술원 「시너지 랩 네트워크」의 「물리 기반 AI 전력계통 운영 탐색팀」 행사로, KAIST U-AIM 연구실(지도교수 유창동)과 센터 참여연구실인 POSTECH Energy Systems Lab(지도교수 김영진)이 함께했습니다.',
+      '두 연구실은 각자의 연구 분야를 소개하고, AI와 전력 시스템을 잇는 공동 연구의 진행 현황과 성과를 공유했습니다. 이어 신규 공동 연구 주제와 협력 방안을 논의하고 교류하는 시간을 가졌습니다.'
+    ],
+    images: [
+      ['assets/news/20261119-synergylab-opening.webp','KAIST–POSTECH 시너지랩 워크샵 표지 화면 앞에서 발표하는 모습',1600,1200],
+      ['assets/news/20261119-synergylab-postech.webp','전력 시스템의 미래와 연구자의 역할을 주제로 발표하는 모습',1600,1200]
     ]
   }
 ];

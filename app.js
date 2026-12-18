@@ -257,6 +257,7 @@ function news() {
     <article class="wrap section news-article">
       <div class="news-body">${paragraphs(post.body)}</div>
       ${post.images.map(([src,alt,width,height])=>`<figure><img src="${src}" alt="${alt}" width="${width}" height="${height}"></figure>`).join('')}
+      ${post.links?.length?`<div class="news-links"><h2>관련 링크</h2><ul>${post.links.map(([label,url])=>`<li>${link(url,label,'text-link')}</li>`).join('')}</ul></div>`:''}
       ${around?`<nav class="news-around" aria-label="다른 소식">${around}</nav>`:''}
       ${link(href('news'),'소식 목록 보기','button outline')}
     </article>`;
