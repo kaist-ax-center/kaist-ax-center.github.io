@@ -35,7 +35,8 @@ const newsData = [
     ],
     images: [
       ['assets/news/20261119-synergylab-opening.webp','KAIST–POSTECH 시너지랩 워크샵 표지 화면 앞에서 발표하는 모습',1600,1200],
-      ['assets/news/20261119-synergylab-postech.webp','전력 시스템의 미래와 연구자의 역할을 주제로 발표하는 모습',1600,1200]
+      ['assets/news/20261119-synergylab-postech.webp','전력 시스템의 미래와 연구자의 역할을 주제로 발표하는 모습',1600,1200],
+      ['assets/news/20261119-synergylab-uaim.webp','KAIST U-AIM 연구실의 공동 연구 진행 현황 및 성과 발표 모습',1600,1200]
     ]
   }
 ];
