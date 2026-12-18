@@ -1,4 +1,4 @@
-const pages = {home:'홈', center:'센터 소개', proof:'PROOF 트랙·수료증', courses:'수업 소개', faq:'FAQ'};
+const pages = {home:'홈', center:'센터 소개', proof:'PROOF 트랙·수료증', courses:'수업 소개', news:'소식', faq:'FAQ'};
 const requested = new URLSearchParams(location.search).get('page');
 const page = Object.hasOwn(pages, requested) ? requested : 'home';
 const href = (name, id='') => (name === 'home' ? './' : '?page='+name) + (id ? '#'+id : '');
@@ -47,6 +47,10 @@ function home() {
     <a href="${href('proof','certificate')}"><span>이수 기준</span><strong>AX 딥테크 창업가 수료증</strong><i aria-hidden="true">→</i></a>
     <a href="${href('courses','catalog')}"><span>교육과정</span><strong>교과목 및 강의계획서</strong><i aria-hidden="true">→</i></a>
   </div></div>
+  <section class="wrap section home-news" id="news">
+    <div class="home-news-head">${title('NEWS','최근 소식')}${link(href('news'),'소식 전체 보기','text-link')}</div>
+    ${newsList(newsSorted.slice(0,3))}
+  </section>
   <section class="wrap section split" id="about">
     ${title('ABOUT THE CENTER','센터 소개')}
     <div class="copy"><p class="lead">${intro[0]}</p>${list(intro.slice(1,4))}<p>${intro[4]}</p>
@@ -234,6 +238,29 @@ function courses() {
       <div class="course-grid">${courseData.map(courseCard).join('')}</div>
     </div></section>`;
 }
+const newsSorted = [...newsData].sort((a,b) => b.date.localeCompare(a.date));
+const newsHref = post => '?page=news&post=' + encodeURIComponent(post.id);
+const newsDate = post => `<time datetime="${post.date}">${post.date.replaceAll('-','.')}</time>`;
+const newsList = posts => `<ul class="news-list">${posts.map(post=>`<li><a href="${newsHref(post)}">${newsDate(post)}<span class="news-tag">${post.tag}</span><strong>${post.title}</strong><i aria-hidden="true">→</i></a></li>`).join('')}</ul>`;
+function news() {
+  const id = new URLSearchParams(location.search).get('post');
+  if (id === null) return subhead('NEWS','소식','센터의 행사와 공지 사항을 전합니다.') +
+    `<section class="wrap section news-section"><p class="small-label">전체 ${newsSorted.length}건</p>${newsList(newsSorted)}</section>`;
+  const index = newsSorted.findIndex(post => post.id === id);
+  if (index < 0) return subhead('NEWS','소식','요청하신 글을 찾을 수 없습니다.') +
+    `<section class="wrap section"><p>주소가 바뀌었거나 삭제된 글입니다.</p>${link(href('news'),'소식 목록 보기','button outline')}</section>`;
+  const post = newsSorted[index];
+  document.title = post.title + ' | KAIST AX Deep Tech Bridge Center';
+  const neighbor = (item,label) => item ? `<a href="${newsHref(item)}"><span>${label}</span><strong>${item.title}</strong>${newsDate(item)}</a>` : '';
+  const around = neighbor(newsSorted[index-1],'다음 글') + neighbor(newsSorted[index+1],'이전 글');
+  return `<div class="subhero news-hero"><div class="wrap"><span class="eyebrow">NEWS</span><h1>${post.title}</h1><p>${newsDate(post)}<span class="news-tag">${post.tag}</span></p></div></div>
+    <article class="wrap section news-article">
+      <div class="news-body">${paragraphs(post.body)}</div>
+      ${post.images.map(([src,alt,width,height])=>`<figure><img src="${src}" alt="${alt}" width="${width}" height="${height}"></figure>`).join('')}
+      ${around?`<nav class="news-around" aria-label="다른 소식">${around}</nav>`:''}
+      ${link(href('news'),'소식 목록 보기','button outline')}
+    </article>`;
+}
 function faq() {
   return subhead('FREQUENTLY ASKED QUESTIONS','자주 묻는 질문','수강신청, PROOF 트랙, 수료 요건과 후속 지원 안내') +
     `<section class="wrap section faq-section">
@@ -244,7 +271,7 @@ function faq() {
       <div class="faq-contact"><div><h2>센터 문의</h2><p>교과목 운영, 참여 자격, 학점 인정 및 수료</p></div>${link(links.email,'이메일 보내기','button outline')}</div>
     </section>`;
 }
-document.querySelector('#main').innerHTML = ({home,center,proof,courses,faq})[page]();
+document.querySelector('#main').innerHTML = ({home,center,proof,courses,news,faq})[page]();
 const slides = [...document.querySelectorAll('.hero-slide')];
 if (slides.length > 1) {
   let current = 0;
@@ -321,7 +348,7 @@ if (mapDialog) {
     event.currentTarget.textContent = zoomed ? '화면에 맞추기' : '확대';
   });
 }
-const revealSelector = '.section-heading,.entry-grid a,.network-map,.network-item,.criteria>div,.stage-selector,.course-card,.faq-contact,.bc-track,.bc-tier,.bc-net-center,.bc-net-course,.bc-campus>li,.bc-steps>li,.bc-outcomes>li,.bc-vc,.bc-gov';
+const revealSelector = '.section-heading,.entry-grid a,.network-map,.network-item,.criteria>div,.stage-selector,.course-card,.faq-contact,.news-list>li,.bc-track,.bc-tier,.bc-net-center,.bc-net-course,.bc-campus>li,.bc-steps>li,.bc-outcomes>li,.bc-vc,.bc-gov';
 const revealTargets = document.querySelectorAll(revealSelector);
 if (revealTargets.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.documentElement.classList.add('reveal-ready');
