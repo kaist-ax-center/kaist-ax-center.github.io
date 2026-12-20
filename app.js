@@ -47,10 +47,6 @@ function home() {
     <a href="${href('proof','certificate')}"><span>이수 기준</span><strong>AX 딥테크 창업가 수료증</strong><i aria-hidden="true">→</i></a>
     <a href="${href('courses','catalog')}"><span>교육과정</span><strong>교과목 및 강의계획서</strong><i aria-hidden="true">→</i></a>
   </div></div>
-  <section class="wrap section home-news" id="news">
-    <div class="home-news-head">${title('NEWS','최근 소식')}${link(href('news'),'소식 전체 보기','text-link')}</div>
-    ${newsList(newsSorted.slice(0,3))}
-  </section>
   <section class="wrap section split" id="about">
     ${title('ABOUT THE CENTER','센터 소개')}
     <div class="copy"><p class="lead">${intro[0]}</p>${list(intro.slice(1,4))}<p>${intro[4]}</p>
@@ -73,7 +69,11 @@ function home() {
     </dialog>
     <h3 class="block-heading">참여기관</h3><div class="network-grid">${partners.map(networkItem).join('')}</div>
     <h3 class="block-heading">참여연구실</h3><div class="network-grid">${labs.map(networkItem).join('')}</div>
-  </div></section>`;
+  </div></section>
+  <section class="wrap section home-news" id="news">
+    <div class="home-news-head">${title('NEWS','최근 소식')}${link(href('news'),'소식 전체 보기','text-link')}</div>
+    ${newsList(newsSorted.slice(0,3))}
+  </section>`;
 }
 const linkIcon = '<svg class="bc-link-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>';
 const bcIcon = body => `<svg class="bc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${body}</svg>`;

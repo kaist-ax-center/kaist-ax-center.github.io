@@ -498,7 +498,6 @@ details[open]>summary .plus::after{transform:rotate(0deg)}
 .news-list a:hover i{transform:translateX(4px)}
 .news-tag{display:inline-block;padding:2px 9px;border-radius:4px;background:#e3eefc;color:var(--blue);font-size:12px;font-weight:800;white-space:nowrap}
 .news-section .small-label{margin:0 0 12px}
-.home-news{padding-bottom:0}
 .home-news-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:18px}
 .home-news-head .section-heading{margin-bottom:0}
 .home-news-head .text-link{flex:none}
