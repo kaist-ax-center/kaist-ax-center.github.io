@@ -38,5 +38,20 @@ const newsData = [
       ['assets/news/20261119-synergylab-postech.webp','전력 시스템의 미래와 연구자의 역할을 주제로 발표하는 모습',1600,1200],
       ['assets/news/20261119-synergylab-uaim.webp','KAIST U-AIM 연구실의 공동 연구 진행 현황 및 성과 발표 모습',1600,1200]
     ]
+  },
+  {
+    id: '20260810-synergylab-workshop',
+    date: '2026-08-10',
+    tag: '행사',
+    title: 'KAIST U-AIM–CCS Lab 시너지랩 네트워크 워크샵 개최',
+    body: [
+      '2026년 8월 10일부터 11일까지 SK SUPEX Center에서 최종현학술원 「시너지랩 네트워크」 워크샵이 열렸습니다. KAIST 전기및전자공학부의 U-AIM 연구실(지도교수 유창동)과 센터 참여연구실인 CCS Lab(지도교수 조성환)이 함께했습니다.',
+      '두 연구실은 서로의 연구 분야를 소개하고 시너지랩 진행 과정을 공유했습니다. 이어진 AI–반도체 교류 세션과 자유 토의에서는 인공지능과 회로 설계 분야의 연구자들이 의견을 나누었습니다.'
+    ],
+    images: [
+      ['assets/news/20260810-synergylab-opening.webp','시너지랩 네트워크 워크샵 표지 화면 앞에서 발표하는 모습',1600,869],
+      ['assets/news/20260810-synergylab-ccslab.webp','CCS Lab의 연구 분야를 소개하는 모습',1600,1200],
+      ['assets/news/20260810-synergylab-talk.webp','AI 기반 회로 설계 관련 연구를 소개하는 모습',1600,1200]
+    ]
   }
 ];
